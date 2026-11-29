@@ -8,7 +8,7 @@ The repository contains hundreds of original event and archival images. Do not r
 
 ## Runtime status
 
-This repository began as a Django 2.2-era prototype. The active web runtime is now separated from its old research/notebook/cloud-client dependency collection and targets Django 6.1.3, django-allauth 65.22.1, Python 3.12, Pillow, Gunicorn, and Psycopg 3. The previous oversized requirements list remains in Git history; it is not installed by the active web app. Archived vision samples and the optional EasyAPI upload adapter are not part of the runtime.
+This repository began as a Django 2.2-era prototype. The active web runtime is now separated from its old research/notebook/cloud-client dependency collection and targets Django 6.1.3, django-allauth 65.23.0, Python 3.12, Pillow, Gunicorn, and Psycopg 3. The previous oversized requirements list remains in Git history; it is not installed by the active web app. Archived vision samples and the optional EasyAPI upload adapter are not part of the runtime.
 
 ## Environment
 
@@ -18,7 +18,7 @@ Local development and CI use SQLite only with `DJANGO_DEBUG=true`; non-debug set
 
 ## Quality checks
 
-The GitHub Actions workflow validates the supported application runtime on Python 3.12. It installs the active requirements, checks dependency consistency with `pip check`, compiles project Python, runs source-level security and architecture tests, runs Django system checks, checks migration consistency, and runs Django's production security checks with a synthetic certificate-verified PostgreSQL configuration. It then applies migrations to a disposable SQLite database in explicit debug mode, runs the event application integration tests, and collects static files.
+The GitHub Actions workflow validates the supported application runtime on Python 3.12. It installs the active requirements, checks dependency consistency with `pip check`, compiles project Python, runs source-level security and architecture tests, runs Django system checks, checks migration consistency, and runs Django's production security checks with a synthetic certificate-verified PostgreSQL configuration. It then applies migrations to a disposable SQLite database in explicit debug mode, runs the event application integration tests, and collects static files. A separate weekly `pip-audit` workflow checks direct and transitive packages from `requirements.txt` on pull requests, pushes, and its scheduled run; it can also be dispatched manually.
 
 CI points SQLite at a temporary path through `DJANGO_DATABASE_NAME`; it does not migrate or inspect the tracked database. These checks verify the maintained application and its migration graph, but do not provision or validate a live Cloud SQL instance, Secret Manager, external email delivery, production backups, or a target-host deployment rehearsal. Those remain explicit pre-launch requirements.
 

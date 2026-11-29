@@ -15,6 +15,20 @@ class SupportedRuntimeTests(unittest.TestCase):
         for obsolete in ("Django==2.2.10", "django-geoposition", "tensorflow", "notebook=="):
             self.assertNotIn(obsolete, requirements)
 
+    def test_readme_runtime_summary_matches_supported_dependencies(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        self.assertIn("Django 6.1.3", readme)
+        self.assertIn("django-allauth 65.23.0", readme)
+        self.assertIn("django-allauth==65.23.0", requirements)
+
+    def test_weekly_dependency_audit_is_read_only_and_strict(self):
+        workflow = (ROOT / ".github/workflows/pip-audit.yml").read_text(encoding="utf-8")
+        self.assertIn('schedule:', workflow)
+        self.assertIn('workflow_dispatch:', workflow)
+        self.assertIn('permissions:\n  contents: read', workflow)
+        self.assertIn('pip-audit --strict --requirement requirements.txt', workflow)
+
     def test_settings_use_supported_allauth_and_optional_postgres(self):
         settings = (ROOT / "KDF/KDF/settings.py").read_text(encoding="utf-8")
         self.assertIn("allauth.account.middleware.AccountMiddleware", settings)
