@@ -26,7 +26,7 @@ class SupportedRuntimeTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/pip-audit.yml").read_text(encoding="utf-8")
         self.assertIn('schedule:', workflow)
         self.assertIn('workflow_dispatch:', workflow)
-        self.assertIn('permissions:\\n  contents: read', workflow)
+        self.assertIn('permissions:\n  contents: read', workflow)
         self.assertIn('pip-audit --strict --requirement requirements.txt', workflow)
 
     def test_settings_use_supported_allauth_and_optional_postgres(self):
