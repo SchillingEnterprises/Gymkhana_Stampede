@@ -76,6 +76,68 @@ class SettingsSecurityTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(name, SETTINGS)
 
+    def test_hsts_max_age_accepts_only_nonnegative_integers(self):
+        base = os.environ.copy()
+        base.update({
+            "DJANGO_SETTINGS_MODULE": "KDF.settings",
+            "DJANGO_SECRET_KEY": "test-only-settings-key-with-at-least-fifty-characters-and-varied-alphabet",
+            "DJANGO_DEBUG": "true",
+            "DJANGO_DB_ENGINE": "sqlite",
+            "DJANGO_DATABASE_NAME": "/tmp/gymkhana-hsts-settings-test.sqlite3",
+            "PYTHONPATH": str(ROOT / "KDF"),
+        })
+        command = [
+            sys.executable,
+            "-c",
+            "from django.conf import settings; print(settings.SECURE_HSTS_SECONDS)",
+        ]
+
+        default_env = base.copy()
+        default_env.pop("DJANGO_HSTS_SECONDS", None)
+        result = subprocess.run(
+            command,
+            cwd=ROOT / "KDF",
+            env=default_env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        self.assertEqual(result.stdout.strip(), "0")
+
+        for value in ("0", "31536000"):
+            with self.subTest(valid_value=value):
+                env = base.copy()
+                env["DJANGO_HSTS_SECONDS"] = value
+                result = subprocess.run(
+                    command,
+                    cwd=ROOT / "KDF",
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 0, msg=result.stderr)
+                self.assertEqual(result.stdout.strip(), value)
+
+        for value in ("not-an-integer", "-1", "-31536000", ""):
+            with self.subTest(invalid_value=value):
+                env = base.copy()
+                env["DJANGO_HSTS_SECONDS"] = value
+                result = subprocess.run(
+                    command,
+                    cwd=ROOT / "KDF",
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(
+                    "DJANGO_HSTS_SECONDS must be a non-negative integer",
+                    result.stderr,
+                )
+
     def test_invalid_boolean_security_settings_fail_closed(self):
         env = os.environ.copy()
         env.update({
