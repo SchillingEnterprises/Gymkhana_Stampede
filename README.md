@@ -46,6 +46,8 @@ Login and signup routes now delegate to django-allauth rather than displaying st
 
 The Louisville guide preserves the categories and place ideas from the original static archive. It is a starting point, not a live directory: verify current partner status, hours, access, and links before publishing specific recommendations.
 
+HSTS remains disabled by default (`DJANGO_HSTS_SECONDS=0`) until production HTTPS has been confirmed. Configure it with a non-negative integer number of seconds; malformed and negative values fail startup.
+
 ## Supported runtime checks
 
 Install the active web dependencies with `python -m pip install -r requirements.txt`. Run the app checks from the repository root:
