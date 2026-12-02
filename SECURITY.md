@@ -21,7 +21,7 @@ Current security controls include:
 - `DJANGO_SECRET_KEY` is required, must be at least 50 characters with at least 5 distinct characters, and must be generated uniquely for each environment.
 - `ALLOWED_HOSTS` and CSRF trusted origins are environment-controlled.
 - HTTPS redirects and secure session/CSRF cookies default on when `DEBUG` is false.
-- HSTS remains configurable but disabled by default until the production HTTPS setup is confirmed.
+- HSTS remains configurable but disabled by default until the production HTTPS setup is confirmed. `DJANGO_HSTS_SECONDS` must be a non-negative integer; malformed and negative values are rejected at startup.
 - Google Maps keys are optional environment variables and must be restricted to the required APIs and origins.
 - Public signup remains disabled until participant-profile onboarding and verified email delivery are implemented.
 - Do not commit `.env` files, credentials, database exports, or user data.
