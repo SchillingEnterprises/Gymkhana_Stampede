@@ -8,7 +8,7 @@ The repository contains hundreds of original event and archival images. Do not r
 
 ## Runtime status
 
-This repository began as a Django 2.2-era prototype. The active web runtime is now separated from its old research/notebook/cloud-client dependency collection and targets Django 6.1.3, django-allauth 65.23.0, Python 3.12, Pillow, Gunicorn, and Psycopg 3. The previous oversized requirements list remains in Git history; it is not installed by the active web app. Archived vision samples and the optional EasyAPI upload adapter are not part of the runtime.
+This repository began as a Django 2.2-era prototype. The active web runtime is now separated from its old research/notebook/cloud-client dependency collection and targets Django 6.1.4, django-allauth 65.23.0, Python 3.12, Pillow, Gunicorn, and Psycopg 3. The previous oversized requirements list remains in Git history; it is not installed by the active web app. Archived vision samples and the optional EasyAPI upload adapter are not part of the runtime.
 
 ## Environment
 
