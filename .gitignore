@@ -46,3 +46,20 @@ Thumbs.db
 .idea/**/libraries/
 .idea/**/misc.xml
 .idea/**/modules.xml
+
+# --- Dec 2026 hygiene additions (secrets, caches, OS/editor/AI local state) ---
+!.env.sample
+!.env.template
+.ruff_cache/
+.mypy_cache/
+.coverage
+*.log
+._*
+Desktop.ini
+*.swp
+*.swo
+*~
+.claude/settings.local.json
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache*/

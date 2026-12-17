@@ -1,5 +1,7 @@
 # Gymkhana Stampede
 
+[![CI](https://github.com/SchillingEnterprises/Gymkhana_Stampede/actions/workflows/source-quality.yml/badge.svg)](https://github.com/SchillingEnterprises/Gymkhana_Stampede/actions/workflows/source-quality.yml)
+
 A legacy Django event and Derby experience prototype with checkpoint, event, reward, and location-related concepts, plus a substantial preserved media collection.
 
 ## Preserve the project
@@ -72,3 +74,19 @@ The original `GeopositionField` migration is represented by a migration-local `C
 ## Security
 
 See [SECURITY.md](SECURITY.md) for this repository's security, privacy, and responsible-use guidance.
+
+## Tech stack
+
+Python · Django · preserved media archive.
+
+## Project structure
+
+`KDF/` application code · `docs/` documentation · `tests/` checks · `requirements.txt` dependencies.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep changes small and reviewed, preserve historical/archival material unless a change explicitly targets it, never commit secrets or real `.env` values (use the example env file where one exists), and run the repository's existing checks before opening a pull request.
+
+## License
+
+Licensed under the [AGPL-3.0](LICENSE) license — see the `LICENSE` file for the full text.
