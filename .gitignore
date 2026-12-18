@@ -46,3 +46,20 @@ Thumbs.db
 .idea/**/libraries/
 .idea/**/misc.xml
 .idea/**/modules.xml
+
+# Local tool state, additional caches, logs and editor/OS artifacts
+!.env.sample
+!.env.template
+.ruff_cache/
+.mypy_cache/
+.coverage
+*.log
+._*
+Desktop.ini
+*.swp
+*.swo
+*~
+.claude/settings.local.json
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache*/
