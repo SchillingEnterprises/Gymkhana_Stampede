@@ -77,7 +77,7 @@ body { background: var(--stampede-cream); color: var(--stampede-ink); font-famil
   }
 }
 
-@layer perfection {
+/* Perfection overrides (unlayered so they win over the originals above by source order) */
   :root { color-scheme: light dark; --stampede-radius:1rem; --stampede-shadow:0 .9rem 2.4rem rgba(20,43,59,.14); }
   body { line-height: 1.65; }
   h1, h2, h3 { letter-spacing: -.015em; }
@@ -101,4 +101,4 @@ body { background: var(--stampede-cream); color: var(--stampede-ink); font-famil
     .eyebrow { color:#e6c77e; }
   }
   @media print { .site-navbar, .site-footer, .skip-link { display: none !important; } }
-}
+
