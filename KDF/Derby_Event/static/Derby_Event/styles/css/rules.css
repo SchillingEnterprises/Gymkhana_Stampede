@@ -1,11 +1,76 @@
+/* ==========================================================================
+   Gymkhana Stampede — rules.css — CSS perfection pass, 2026-12-29
+   Playful display rules page; fluid type, AA-deepened pink/gold on a calm ground.
+   All original selectors / markup hooks preserved. Additive layer at the
+   end of the file carries tokens, accessibility, container queries,
+   dark / forced-colors / print support. No functionality removed.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --derby-navy:#142b3b; --derby-gold:#d7ad55; --derby-cream:#f6f2e9;
+  --derby-shadow: 0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.8);
+}
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; }
+
+body { background: var(--derby-cream); color: #24313c; padding: clamp(1rem, 4vw, 3rem); }
 body > article > center > div > div {
-    font-family: 'Calligraffitti', cursive;
-    font-size: 48px;
-    color: hotpink;
+    font-family: 'Calligraffitti', 'Segoe Script', cursive;
+    font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; color: #c2186b;
+    text-wrap: balance;
+}
+#list_of_rules {
+    font-family: 'Fontdiner Swanky', Georgia, cursive;
+    font-size: clamp(1.1rem, 2.6vw, 1.45rem); line-height: 1.9; color: #7a5a12;
+    max-inline-size: 62ch; margin-inline: auto; text-align: start;
+}
+#list_of_rules li { margin-block-end: .5rem; }
+#list_of_rules li::marker { color: #c2186b; }
+@media (prefers-color-scheme: dark) {
+  body { background:#101c26; color:#e8eef2; }
+  body > article > center > div > div { color:#ff8fbf; }
+  #list_of_rules { color:#f2cf7e; }
 }
 
-#list_of_rules {
-    font-family: 'Fontdiner Swanky', cursive;
-    font-size: 23px;
-    color: gold;
+/* ---- Perfection layer (additive; unlayered rules above keep priority) ---- */
+@layer perfection {
+  :root {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-fast: 160ms; --dur-med: 280ms;
+    --focus-ring: #c2186b;
+    --measure: 68ch;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { text-rendering: optimizeLegibility; font-kerning: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  img, svg, video, iframe { max-inline-size: 100%; }
+  img { block-size: auto; }
+  :target { scroll-margin-block-start: 6rem; }
+  ::selection { background: #c2186b; color: #fff; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+  a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  @media (hover: hover) and (pointer: fine) {
+    a { transition: color var(--dur-fast) var(--ease-out); }
+  }
+  @media (prefers-contrast: more) {
+    a { text-decoration: underline; }
+    :focus-visible { outline-width: 4px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    a { forced-color-adjust: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  }
 }

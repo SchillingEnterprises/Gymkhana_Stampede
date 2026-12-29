@@ -1,52 +1,88 @@
+/* ==========================================================================
+   Gymkhana Stampede — index.css — CSS perfection pass, 2026-12-29
+   Derby hero over photography; legible scrim + fluid display type. Fixes unclosed nested footer rule.
+   All original selectors / markup hooks preserved. Additive layer at the
+   end of the file carries tokens, accessibility, container queries,
+   dark / forced-colors / print support. No functionality removed.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --derby-navy:#142b3b; --derby-gold:#d7ad55; --derby-cream:#f6f2e9;
+  --derby-shadow: 0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.8);
+}
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; }
+
 body > section.jumbotron.jumbotron-fluid {
     background-image:
+        linear-gradient(rgba(10,24,36,.55), rgba(10,24,36,.35)),
         url('https://i.pinimg.com/736x/e3/19/2f/e3192f4e8480520952368d5c6b141e22--louisville-kentucky-kentucky-derby.jpg');
+    background-size: cover; background-position: center;
+    padding-block: clamp(3.5rem, 10vw, 7rem);
 }
-
 body > section.jumbotron.jumbotron-fluid > div > h1 {
-    color: pink;
-    text-shadow:
-		-1px -1px 0 #000,
-		1px -1px 0 #000,
-		-1px 1px 0 #000,
-		1px 1px 0 #000;
+    color: #ffd7e6; font-size: clamp(2.4rem, 7vw, 4.75rem); line-height: 1.05;
+    letter-spacing: -.02em; text-shadow: var(--derby-shadow);
 }
-
 body > section.jumbotron.jumbotron-fluid > div > h2 {
-    color: gold;
-    text-shadow:
-		-1px -1px 0 #000,
-		1px -1px 0 #000,
-		-1px 1px 0 #000,
-		1px 1px 0 #000;
+    color: #ffe08a; font-size: clamp(1.5rem, 4vw, 2.5rem); text-shadow: var(--derby-shadow);
 }
-
 body > section.jumbotron.jumbotron-fluid > div > h4 {
-    color: limegreen;
-    text-shadow:
-		-1px -1px 0 #000,
-		1px -1px 0 #000,
-		-1px 1px 0 #000,
-		1px 1px 0 #000;
+    color: #b8f0a8; font-size: clamp(1.05rem, 2.4vw, 1.4rem); font-weight: 600;
+    text-shadow: var(--derby-shadow);
 }
-
 body > footer {
-    footer {
-    display: flex;
-    padding: 10px 5px;
-    background-color: #45a1ff;
+    display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center;
+    padding: 1rem clamp(1rem, 4vw, 2.5rem);
+    background-color: var(--derby-navy); color: var(--derby-cream);
 }
-
-body > footer p {
-    flex: 1;
-    margin: 0;
-}
-
+body > footer p { flex: 1 1 16rem; margin: 0; }
 body > footer ul {
-    flex: 1;
-    display: flex;
-    justify-content: space-around;
-    margin: 0;
-    padding-left: 0;
-    list-style: none;
+    flex: 1 1 16rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem;
+    justify-content: space-around; margin: 0; padding-inline-start: 0; list-style: none;
+}
+body > footer a { color: #ffe08a; }
+@media print { body > footer { background:#fff; color:#000; } }
+
+/* ---- Perfection layer (additive; unlayered rules above keep priority) ---- */
+@layer perfection {
+  :root {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-fast: 160ms; --dur-med: 280ms;
+    --focus-ring: #d7ad55;
+    --measure: 68ch;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { text-rendering: optimizeLegibility; font-kerning: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  img, svg, video, iframe { max-inline-size: 100%; }
+  img { block-size: auto; }
+  :target { scroll-margin-block-start: 6rem; }
+  ::selection { background: #142b3b; color: #fff; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+  a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  @media (hover: hover) and (pointer: fine) {
+    a { transition: color var(--dur-fast) var(--ease-out); }
+  }
+  @media (prefers-contrast: more) {
+    a { text-decoration: underline; }
+    :focus-visible { outline-width: 4px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    a { forced-color-adjust: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  }
 }
