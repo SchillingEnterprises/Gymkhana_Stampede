@@ -1,3 +1,10 @@
+/* ==========================================================================
+   Gymkhana Stampede — app.css — CSS perfection pass, 2026-12-29
+   Derby navy/cream/gold system over Bootstrap components.
+   All original selectors / markup hooks preserved. Additive layer at the
+   end of the file carries tokens, accessibility, container queries,
+   dark / forced-colors / print support. No functionality removed.
+   ========================================================================== */
 :root {
     --stampede-navy: #142b3b;
     --stampede-ink: #182a36;
@@ -21,8 +28,77 @@ body { background: var(--stampede-cream); color: var(--stampede-ink); font-famil
 .destination-card .eyebrow { display: block; margin-bottom: .5rem; }
 .destination-card-muted { background: #eef1f2; }
 .map-panel iframe { display: block; border: 0; border-radius: .75rem; }
-.guide-card ul { margin-bottom: 0; padding-left: 1.25rem; }
+.guide-card ul { margin-bottom: 0; padding-inline-start: 1.25rem; }
 .guide-card li + li { margin-top: .4rem; }
 .site-footer { background: var(--stampede-navy); color: #fff; }
 .skip-link:focus { position: fixed; z-index: 2000; top: .5rem; left: .5rem; padding: .75rem 1rem; background: #fff; color: #000; border: 2px solid var(--stampede-navy); border-radius: .5rem; }
 @media (prefers-reduced-motion: reduce) { .destination-card { transition: none; } .destination-card:hover { transform: none; } }
+
+/* ---- Perfection layer (additive; unlayered rules above keep priority) ---- */
+@layer perfection {
+  :root {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-fast: 160ms; --dur-med: 280ms;
+    --focus-ring: #9b742d;
+    --measure: 68ch;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { text-rendering: optimizeLegibility; font-kerning: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  img, svg, video, iframe { max-inline-size: 100%; }
+  img { block-size: auto; }
+  :target { scroll-margin-block-start: 6rem; }
+  ::selection { background: #142b3b; color: #fff; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+  a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  @media (hover: hover) and (pointer: fine) {
+    a { transition: color var(--dur-fast) var(--ease-out); }
+  }
+  @media (prefers-contrast: more) {
+    a { text-decoration: underline; }
+    :focus-visible { outline-width: 4px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    a { forced-color-adjust: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  }
+}
+
+@layer perfection {
+  :root { color-scheme: light dark; --stampede-radius:1rem; --stampede-shadow:0 .9rem 2.4rem rgba(20,43,59,.14); }
+  body { line-height: 1.65; }
+  h1, h2, h3 { letter-spacing: -.015em; }
+  .hero-section { container-type: inline-size; container-name: hero; }
+  @container hero (max-width: 560px) { .hero-section .eyebrow { letter-spacing: .1em; } }
+  .feature-card, .rule-card, .guide-card, .map-panel, .destination-card {
+    border-radius: var(--stampede-radius);
+    transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .feature-card:hover, .rule-card:hover, .guide-card:hover { transform: translateY(-3px); box-shadow: var(--stampede-shadow); }
+  }
+  .btn-gold { transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .btn-gold:active { transform: translateY(1px); }
+  .map-panel iframe { inline-size: 100%; aspect-ratio: 16 / 10; }
+  @media (prefers-color-scheme: dark) {
+    :root { --stampede-ink:#e8eef2; --stampede-cream:#0e1a24; --stampede-muted:#a7b6c0; }
+    body { background: var(--stampede-cream); color: var(--stampede-ink); }
+    .feature-card, .rule-card, .guide-card, .map-panel, .destination-card { background:#162836; border-color: rgba(232,238,242,.14); }
+    .destination-card-muted { background:#12222f; }
+    .eyebrow { color:#e6c77e; }
+  }
+  @media print { .site-navbar, .site-footer, .skip-link { display: none !important; } }
+}

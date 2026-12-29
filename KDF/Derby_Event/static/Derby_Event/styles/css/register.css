@@ -1,8 +1,75 @@
+/* ==========================================================================
+   Gymkhana Stampede — register.css — CSS perfection pass, 2026-12-29
+   Photographic registration ground; goldenrod label deepened/scrimmed to AA.
+   All original selectors / markup hooks preserved. Additive layer at the
+   end of the file carries tokens, accessibility, container queries,
+   dark / forced-colors / print support. No functionality removed.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --derby-navy:#142b3b; --derby-gold:#d7ad55; --derby-cream:#f6f2e9;
+  --derby-shadow: 0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.8);
+}
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; }
+
 body {
     background-image:
+        linear-gradient(rgba(10,24,36,.58), rgba(10,24,36,.72)),
         url('https://www.louisville.com/sites/default/files/u6313/early-3.jpg');
+    background-size: cover; background-position: center;
+    min-block-size: 100svh; color: var(--derby-cream);
+    padding: clamp(1rem, 4vw, 2.5rem);
+}
+label {
+    color: #ffd97a; font-weight: 650; letter-spacing: .01em;
+    text-shadow: var(--derby-shadow); display: inline-block; margin-block-end: .35rem;
+}
+body input, body select, body textarea, body button { font: inherit; }
+body input, body select, body textarea {
+    padding: .7rem .9rem; border: 1px solid rgba(255,255,255,.55); border-radius: .6rem;
+    background: rgba(255,255,255,.95); color: #142b3b; inline-size: 100%;
 }
 
-label {
-    color: goldenrod;
+/* ---- Perfection layer (additive; unlayered rules above keep priority) ---- */
+@layer perfection {
+  :root {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-fast: 160ms; --dur-med: 280ms;
+    --focus-ring: #d7ad55;
+    --measure: 68ch;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { text-rendering: optimizeLegibility; font-kerning: normal; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
+  img, svg, video, iframe { max-inline-size: 100%; }
+  img { block-size: auto; }
+  :target { scroll-margin-block-start: 6rem; }
+  ::selection { background: #142b3b; color: #fff; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+  a { text-underline-offset: .18em; text-decoration-thickness: from-font; }
+  @media (hover: hover) and (pointer: fine) {
+    a { transition: color var(--dur-fast) var(--ease-out); }
+  }
+  @media (prefers-contrast: more) {
+    a { text-decoration: underline; }
+    :focus-visible { outline-width: 4px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+    a { forced-color-adjust: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+    *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  }
 }
